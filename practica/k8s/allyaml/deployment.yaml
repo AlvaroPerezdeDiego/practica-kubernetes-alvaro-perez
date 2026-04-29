@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: allyaml
+  namespace: practica
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: allyaml
+  template:
+    metadata:
+      labels:
+        app: allyaml
+    spec:
+      containers:
+        - name: allyaml
+          image: practica:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5173
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5173
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5173
+            initialDelaySeconds: 20
+            periodSeconds: 10

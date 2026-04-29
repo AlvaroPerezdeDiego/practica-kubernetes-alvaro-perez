@@ -1,0 +1,12 @@
+services:
+  practica:
+    build:
+      context: ./app
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: http://localhost:5173/api/v2
+        VITE_AUTH_BASE_URL: http://localhost:5173/Application
+    container_name: practica
+    ports:
+      - "5173:80"
+    restart: unless-stopped

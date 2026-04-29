@@ -75,8 +75,18 @@ La entrega debe incluir, como mínimo:
 Como referencia, debería hacer una descripción del proyecto y responder preguntas como:
 
 - ¿Qué hace cada carpeta principal?
+  -  app tiene:
+    - App que es la clase que imprime el "hello world"
+    - pom que es donde se definen las dependencias
+    - Dockerfile que es donde se define cómo se va a crear la imagen de docker 
+  - k8s tiene los .yaml que usará kubernetes para el despliegue de la aplicación (CD)
+  - Si lo he entendido bien, Dockerfile sirve para crear la imagen de docker y el compose para decidir cómo y dónde se despliega esa imagen.
+  - El archivo de ejecución lo he editado según he visto necesario:
+    - Como no se usa base de datos para escribir "Hello world" he borrado todo lo referente a eso.
+    - He dejado solo la ejecución de los comandos para una de las carpetas de la poke-app, pero cambiada para aplicarla a mi carpeta practica.
 - ¿Qué recursos de Kubernetes se han definido y con qué propósito?
 - ¿Cómo se construyen las imágenes y cómo se versionan?
+  - El dockerfile sirve para construir la imagen y el versionado con el compose.
 - ¿Qué mejoras futuras serían razonables si el proyecto evolucionara?
 
 ## Resultado esperado
